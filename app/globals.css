@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#faf7f0] text-slate-900;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@keyframes cartWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-1px) rotate(-4deg); }
+  50% { transform: translateX(1px) rotate(4deg); }
+  75% { transform: translateX(-1px) rotate(-3deg); }
+}
+
+@keyframes homeSlide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-3xl border border-brand-100 bg-white shadow-soft;
+  }
+  .muted-card {
+    @apply rounded-3xl border border-brand-100 bg-white;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-brand-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition duration-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+  }
+  .textarea-field {
+    @apply field min-h-[120px] resize-y;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-ink-900 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-ink-800 hover:shadow-soft active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-brand-300 bg-white px-5 py-3 text-sm font-semibold text-ink-900 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-soft active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium text-slate-600 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:text-ink-900 active:scale-[0.98];
+  }
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium text-slate-600 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:text-ink-900 active:scale-[0.98];
+  }
+  .nav-icon {
+    @apply h-4 w-4 transition duration-200;
+  }
+  .nav-link-home:hover .nav-icon,
+  .nav-link-home:focus-visible .nav-icon {
+    animation: homeSlide 0.45s ease-in-out;
+  }
+  .nav-link-cart:hover .nav-icon,
+  .nav-link-cart:focus-visible .nav-icon {
+    animation: cartWiggle 0.55s ease-in-out;
+  }
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
+
+.status-pending { @apply bg-amber-100 text-amber-800; }
+.status-confirmed { @apply bg-blue-100 text-blue-800; }
+.status-shipped { @apply bg-indigo-100 text-indigo-800; }
+.status-delivered { @apply bg-green-100 text-green-800; }
+.status-cancelled { @apply bg-red-100 text-red-800; }
